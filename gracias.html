@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Gracias! — AresultZ</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{cursor:auto;}
+  .thanks-wrap{ min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg, var(--indigo-dark), var(--indigo) 70%); color:var(--white); padding:48px 24px; }
+  .thanks-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; max-width:1100px; width:100%; }
+  .thanks-card{max-width:480px;}
+  .thanks-card img.logo{height:40px; margin:0 0 24px;}
+  .check{ width:84px; height:84px; border-radius:50%; background:rgba(199,213,96,.15); border:2px solid var(--lime); display:flex; align-items:center; justify-content:center; margin:0 0 26px; animation:popIn .5s cubic-bezier(.16,.84,.44,1); }
+  .check svg{width:38px; height:38px;}
+  @keyframes popIn{ from{transform:scale(0); opacity:0;} to{transform:scale(1); opacity:1;} }
+  .thanks-card h1{font-family:var(--font-display); font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:14px; line-height:1.1;}
+  .thanks-card p{color:#D7DBEF; margin-bottom:28px; font-size:1rem;}
+  .thanks-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .calendly-box{ background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,.45); min-height:640px; }
+  .calendly-box iframe{width:100%; height:660px; border:0; display:block;}
+  @media (max-width:880px){
+    .thanks-grid{grid-template-columns:1fr; gap:32px;}
+    .thanks-card{max-width:none; text-align:center;}
+    .thanks-card img.logo, .check{margin-left:auto; margin-right:auto;}
+    .thanks-ctas{justify-content:center;}
+    .calendly-box iframe{height:600px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="thanks-wrap">
+  <div class="thanks-grid">
+    <div class="thanks-card">
+      <img class="logo" src="assets/logo-aresultz.png" alt="AresultZ">
+      <div class="check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C7D560" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h1 id="thanksTitle">¡Listo! Ya recibimos tu solicitud</h1>
+      <p id="thanksSub">Agenda aquí mismo tu sesión informativa gratuita en el horario que mejor te convenga. También te contactamos por WhatsApp en menos de 24 horas.</p>
+      <div class="thanks-ctas">
+        <a href="index.html" class="btn-primary">Volver al inicio</a>
+        <a href="https://wa.me/524421841945?text=Hola%2C%20acabo%20de%20registrarme%20en%20la%20p%C3%A1gina%20de%20AresultZ" target="_blank" rel="noopener" class="btn-ghost">Escribir por WhatsApp</a>
+      </div>
+    </div>
+    <div class="calendly-box">
+      <iframe src="https://calendly.com/aresultz/sesion-informativa" title="Agenda tu sesión informativa con AresultZ" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<footer style="background:var(--ink); padding:20px 0; text-align:center;">
+  <span style="font-size:.8rem; color:#A6ABBE;">Desarrollado por <a href="https://dinametra.com/" target="_blank" rel="noopener" style="color:#C7D560; font-weight:700;">Dinametra.com</a></span>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const nombre = params.get('nombre');
+  if (nombre) {
+    document.getElementById('thanksTitle').textContent = `¡Gracias, ${decodeURIComponent(nombre)}!`;
+  }
+</script>
+</body>
+</html>

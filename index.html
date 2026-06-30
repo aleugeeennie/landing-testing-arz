@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AresultZ — Entra a la universidad que quieres</title>
+<meta name="description" content="Cursos de admisión a universidad, prepa, olimpiadas, excelencia académica y regularización. Profesores con reconocimiento internacional. Querétaro.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <div class="brand">
+      <img src="assets/logo-aresultz.png" alt="AresultZ">
+    </div>
+    <ul class="nav-links">
+      <li><a href="#propuesta">Propuesta</a></li>
+      <li><a href="#metodologia">Método</a></li>
+      <li><a href="#lineas">Cursos</a></li>
+      <li><a href="#testimonios">Resultados</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+    </ul>
+    <button class="nav-cta" data-open-modal>Quiero información</button>
+    <button class="burger" id="burgerBtn" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="menu-close" id="menuClose">✕</button>
+  <a href="#propuesta">Propuesta</a>
+  <a href="#metodologia">Método</a>
+  <a href="#lineas">Cursos</a>
+  <a href="#testimonios">Resultados</a>
+  <a href="#faq">Preguntas</a>
+  <button class="nav-cta" data-open-modal>Quiero información</button>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <div class="hero-slide" style="background-image:url('assets/clase-aresultz.webp')"></div>
+    <div class="hero-slide" style="background-image:url('assets/medallas-aresultz.webp')"></div>
+  </div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <canvas id="particles"></canvas>
+  <div class="container hero-inner">
+    <span class="badge">📍 Querétaro · Temporada de admisión 2026</span>
+    <h1>Entra a la universidad <em>que quieres</em>, no a la que te toque</h1>
+    <p class="sub">Cursos de admisión con profesores de reconocimiento internacional. Te explicamos el examen paso a paso, sin tecnicismos.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" data-open-modal>Quiero mi sesión informativa gratis</button>
+      <a href="#lineas" class="btn-ghost">Ver cursos</a>
+    </div>
+    <div class="trust-row">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" loading="lazy">
+      <span>Familias que ya confían en nosotros —</span>
+      <a href="https://www.google.com/maps/place/AresultZ/@20.6477249,-100.403053,17z/data=!3m1!4b1!4m6!3m5!1s0x85d35b43c905fc37:0x878761c244dd1d94!8m2!3d20.647725!4d-100.3981874!16s%2Fg%2F11wxy0fgmd" target="_blank" rel="noopener">ver reseñas en Google →</a>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee" id="marquee">
+    <span>ADMISIÓN UNAM</span><span>·</span><span>ADMISIÓN IPN</span><span>·</span><span>ADMISIÓN UAM</span><span>·</span>
+    <span>ADMISIÓN PREPA</span><span>·</span><span>OLIMPIADAS CIENTÍFICAS</span><span>·</span><span>EXCELENCIA ACADÉMICA</span><span>·</span>
+    <span>REGULARIZACIONES</span><span>·</span>
+    <span>ADMISIÓN UNAM</span><span>·</span><span>ADMISIÓN IPN</span><span>·</span><span>ADMISIÓN UAM</span><span>·</span>
+    <span>ADMISIÓN PREPA</span><span>·</span><span>OLIMPIADAS CIENTÍFICAS</span><span>·</span><span>EXCELENCIA ACADÉMICA</span><span>·</span>
+    <span>REGULARIZACIONES</span><span>·</span>
+  </div>
+</div>
+
+<!-- TRUST BANNER (Google) -->
+<div class="trust-banner">
+  <div class="container">
+    <img class="glogo" src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" loading="lazy">
+    <span class="stars">★★★★★</span>
+    <strong>Reseñas verificadas en Google</strong>
+    <a class="glink" href="https://www.google.com/maps/place/AresultZ/@20.6477249,-100.403053,17z/data=!3m1!4b1!4m6!3m5!1s0x85d35b43c905fc37:0x878761c244dd1d94!8m2!3d20.647725!4d-100.3981874!16s%2Fg%2F11wxy0fgmd" target="_blank" rel="noopener">Ver ficha completa en Google Maps →</a>
+  </div>
+</div>
+
+<!-- VALUE PROPS -->
+<section class="values" id="propuesta">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Por qué AresultZ</span>
+      <h2>El examen no es una lotería. Es una fórmula.</h2>
+      <p>Te damos el método, los profesores y el seguimiento que te faltan para resolverlo.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card"><div class="icon">🏆</div><h3>Profesores reconocidos</h3><p>Reconocimiento internacional en preparación para exámenes de admisión.</p></div>
+      <div class="value-card"><div class="icon">📚</div><h3>Método paso a paso</h3><p>Convertimos un examen complicado en un proceso simple de seguir.</p></div>
+      <div class="value-card"><div class="icon">💬</div><h3>Seguimiento real</h3><p>Acompañamiento directo por WhatsApp durante todo el curso.</p></div>
+      <div class="value-card"><div class="icon">🎯</div><h3>5 programas</h3><p>Universidad, prepa, olimpiadas, excelencia académica y regularización.</p></div>
+      <div class="value-card"><div class="icon">💳</div><h3>Pago flexible</h3><p>De contado o hasta en 4 mensualidades, sin complicaciones.</p></div>
+      <div class="value-card"><div class="icon">📍</div><h3>Modalidad a tu medida</h3><p>Presencial o virtual, tú decides cómo prepararte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section class="insight">
+  <div class="container insight-inner reveal">
+    <span class="eyebrow">El problema real</span>
+    <h2>Nadie te explica cómo se estudia para el examen de admisión</h2>
+    <p class="quote">"Te dan una guía de 300 hojas y un '¡tú puedes!'. Eso no es un método."</p>
+    <p>En AresultZ rompemos el examen en partes simples: qué entra, cómo se pregunta y cómo se resuelve. Sin relleno, sin perder tiempo.</p>
+  </div>
+</section>
+
+<!-- METODOLOGÍA -->
+<section class="method" id="metodologia">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>De la duda a la sesión informativa en 5 pasos</h2>
+    </div>
+    <div class="method-track">
+      <div class="method-step"><div class="n">01</div><h3>Escríbenos</h3><p>Mandas mensaje por el anuncio que viste.</p></div>
+      <div class="method-step"><div class="n">02</div><h3>Te asesoramos</h3><p>Seguimiento personalizado por WhatsApp.</p></div>
+      <div class="method-step"><div class="n">03</div><h3>Resolvemos tus dudas</h3><p>Imágenes, videos y respuestas reales.</p></div>
+      <div class="method-step"><div class="n">04</div><h3>Sesión informativa</h3><p>Conoces el método antes de inscribirte.</p></div>
+      <div class="method-step"><div class="n">05</div><h3>Empiezas tu curso</h3><p>Listo para presentar tu examen con confianza.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LÍNEAS / TABS — TODOS LOS CASOS DE USO -->
+<section class="lines" id="lineas">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Nuestros programas</span>
+      <h2 style="color:var(--white)">Elige el curso que necesitas</h2>
+    </div>
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="t1">Admisión universidad</button>
+      <button class="tab-btn" data-tab="t2">Admisión prepa</button>
+      <button class="tab-btn" data-tab="t3">Olimpiadas científicas</button>
+      <button class="tab-btn" data-tab="t4">Excelencia académica</button>
+      <button class="tab-btn" data-tab="t5">Regularizaciones</button>
+    </div>
+
+    <div class="tab-panel active" id="t1">
+      <span class="persona">Para alumnos de prepa</span>
+      <h3>Admisión a universidad (UNAM, IPN, UAM)</h3>
+      <p>¿Y si no entras a la carrera que quieres? Cada mes sin método es un mes que tu competencia sí está usando.</p>
+      <span class="tab-price">$5,992 presencial · $4,992 virtual</span><br>
+      <button class="tab-cta" data-open-modal data-curso="universidad">Quiero este curso</button>
+    </div>
+    <div class="tab-panel" id="t2">
+      <span class="persona">Para alumnos de secundaria y sus papás</span>
+      <h3>Admisión a preparatoria</h3>
+      <p>No es el coeficiente. Es la preparación específica para ese examen. Resolvemos la ansiedad con un método claro.</p>
+      <span class="tab-price">$3,992 presencial · $2,992 virtual</span><br>
+      <button class="tab-cta" data-open-modal data-curso="prepa">Quiero este curso</button>
+    </div>
+    <div class="tab-panel" id="t3">
+      <span class="persona">Para alumnos destacados</span>
+      <h3>Olimpiadas científicas</h3>
+      <p>Sabes la materia, pero el examen de olimpiada es otro nivel. Entrenamos para competir, no solo para aprobar.</p>
+      <span class="tab-price">$1,998 al mes</span><br>
+      <button class="tab-cta" data-open-modal data-curso="olimpiadas">Quiero este curso</button>
+    </div>
+    <div class="tab-panel" id="t4">
+      <span class="persona">Para alumnos con buen promedio</span>
+      <h3>Excelencia académica</h3>
+      <p>Mantener un buen promedio no es suerte, es seguimiento constante. Sin eso, tarde o temprano se cae.</p>
+      <span class="tab-price">$1,500 al mes</span><br>
+      <button class="tab-cta" data-open-modal data-curso="excelencia">Quiero este curso</button>
+    </div>
+    <div class="tab-panel" id="t5">
+      <span class="persona">Para alumnos en riesgo de reprobar</span>
+      <h3>Regularizaciones</h3>
+      <p>Si vas mal en una materia y el semestre se viene encima, te ayudamos a ponerte al corriente, sin perder más tiempo.</p>
+      <span class="tab-price">$1,500 al mes</span><br>
+      <button class="tab-cta" data-open-modal data-curso="regularizacion">Quiero este curso</button>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Así se ve prepararte con nosotros</span>
+      <h2>Clases, simulacros y acompañamiento real</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card reveal">
+        <img loading="lazy" src="assets/clase-aresultz.webp" alt="Clase de preparación para examen de admisión en AresultZ">
+        <div class="cap">Clases con método propio</div>
+      </div>
+      <div class="gallery-card reveal">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="Estudiante resolviendo examen de práctica">
+        <div class="cap">Simulacros reales de examen</div>
+      </div>
+      <div class="gallery-card reveal">
+        <img loading="lazy" src="assets/medallas-aresultz.webp" alt="Alumno de AresultZ con medallas en olimpiada internacional">
+        <div class="cap">Profesores con reconocimiento internacional</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIKTOK CARRUSEL (videos reales del canal @aresultz1) -->
+<section class="tiktok-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Reels que sí enseñan</span>
+      <h2>Aprende el examen mientras haces scroll</h2>
+      <p>Tips reales, trucos de admisión y resultados de nuestros alumnos. Síguenos en <a href="https://www.tiktok.com/@aresultz1" target="_blank" rel="noopener" style="color:var(--indigo); font-weight:700; text-decoration:underline;">@aresultz1</a> y no te quedes fuera de la universidad que quieres.</p>
+    </div>
+    <div class="tiktok-track">
+      <div class="tiktok-card reveal">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@aresultz1/video/7502628468106988830" data-video-id="7502628468106988830" style="max-width:100%;min-width:0;">
+          <section><a target="_blank" href="https://www.tiktok.com/@aresultz1?refer=embed">@aresultz1</a></section>
+        </blockquote>
+      </div>
+      <div class="tiktok-card reveal">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@aresultz1/video/7497455882171698463" data-video-id="7497455882171698463" style="max-width:100%;min-width:0;">
+          <section><a target="_blank" href="https://www.tiktok.com/@aresultz1?refer=embed">@aresultz1</a></section>
+        </blockquote>
+      </div>
+      <div class="tiktok-card reveal">
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@aresultz1/video/7501186950641061151" data-video-id="7501186950641061151" style="max-width:100%;min-width:0;">
+          <section><a target="_blank" href="https://www.tiktok.com/@aresultz1?refer=embed">@aresultz1</a></section>
+        </blockquote>
+      </div>
+    </div>
+    <div class="tiktok-cta">
+      <a href="https://www.tiktok.com/@aresultz1" target="_blank" rel="noopener" class="tab-cta">Ver más en TikTok →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS EN VIDEO (YouTube) -->
+<section class="vtest-section" id="testimonios">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Testimonios en video</span>
+      <h2>Quienes ya entraron, lo cuentan mejor</h2>
+      <p>Alumnos reales de AresultZ que hoy están en la universidad y preparatoria que querían.</p>
+    </div>
+    <div class="vtest-grid">
+      <div class="vtest-card reveal">
+        <div class="vtest-frame yt-facade" data-yt="9W8EcXY3y1M">
+          <img loading="lazy" src="https://i.ytimg.com/vi/9W8EcXY3y1M/hqdefault.jpg" alt="Testimonio del Sr. Marcelino Ramírez">
+          <button class="yt-play" aria-label="Reproducir video"></button>
+        </div>
+        <div class="vtest-info">
+          <strong>Sr. Marcelino Ramírez</strong>
+          <span>Padre de familia</span>
+        </div>
+      </div>
+      <div class="vtest-card reveal">
+        <div class="vtest-frame yt-facade" data-yt="6lH_67EDQPg">
+          <img loading="lazy" src="https://i.ytimg.com/vi/6lH_67EDQPg/hqdefault.jpg" alt="Testimonio Laura Ximena Ramírez Soriano">
+          <button class="yt-play" aria-label="Reproducir video"></button>
+        </div>
+        <div class="vtest-info">
+          <strong>Laura Ximena Ramírez Soriano</strong>
+          <span>Hoy estudiante de la Prepa Norte UAQ</span>
+        </div>
+      </div>
+      <div class="vtest-card reveal">
+        <div class="vtest-frame yt-facade" data-yt="l9qSV1vd6N4">
+          <img loading="lazy" src="https://i.ytimg.com/vi/l9qSV1vd6N4/hqdefault.jpg" alt="Testimonio de Sofía Daniela López Vega">
+          <button class="yt-play" aria-label="Reproducir video"></button>
+        </div>
+        <div class="vtest-info">
+          <strong>Sofía Daniela López Vega</strong>
+          <span>Hoy estudiante de Arquitectura en la UAQ</span>
+        </div>
+      </div>
+      <div class="vtest-card reveal">
+        <div class="vtest-frame yt-facade" data-yt="IjGgvcBhsu4">
+          <img loading="lazy" src="https://i.ytimg.com/vi/IjGgvcBhsu4/hqdefault.jpg" alt="Testimonio de Lucca Emmanuel Seseña">
+          <button class="yt-play" aria-label="Reproducir video"></button>
+        </div>
+        <div class="vtest-info">
+          <strong>Lucca Emmanuel Seseña</strong>
+          <span>Campeón internacional · medalla de oro en matemáticas (SASMO)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="values" style="padding:64px 0; background:var(--white);">
+  <div class="container" style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center; align-items:center;">
+    <div><div style="font-family:var(--font-display); font-size:clamp(1.8rem,3.6vw,2.4rem); color:var(--indigo); font-weight:700;"><span data-count="5">0</span></div><p style="font-size:.85rem;">Programas académicos</p></div>
+    <div><div style="font-family:var(--font-display); font-size:clamp(1.8rem,3.6vw,2.4rem); color:var(--indigo); font-weight:700;">2026</div><p style="font-size:.85rem;">Generación en preparación</p></div>
+    <div><div style="font-family:var(--font-display); font-size:clamp(1.8rem,3.6vw,2.4rem); color:var(--indigo); font-weight:700;"><span data-count="4">0</span></div><p style="font-size:.85rem;">Mensualidades disponibles</p></div>
+    <div><div style="font-family:var(--font-display); font-size:clamp(1.8rem,3.6vw,2.4rem); color:var(--indigo); font-weight:700;">QRO</div><p style="font-size:.85rem;">Con sede en Querétaro</p></div>
+  </div>
+</section>
+
+<!-- RESEÑAS GOOGLE MAPS — carrusel doble -->
+<section class="reviews-section">
+  <div class="container">
+    <div class="reviews-head reveal">
+      <div class="glogo-row">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" loading="lazy">
+        <span class="stars" style="font-size:1.1rem;">★★★★★</span>
+      </div>
+      <span class="eyebrow">Reseñas verificadas en Google Maps</span>
+      <h2>Lo que dicen las familias que ya confían en nosotros</h2>
+    </div>
+  </div>
+  <div class="review-row left" id="reviewRow1"></div>
+  <div class="review-row right" id="reviewRow2"></div>
+  <div class="reviews-cta">
+    <a href="https://www.google.com/maps/place/AresultZ/@20.647725,-100.3981874,17z/data=!4m6!3m5!1s0x85d35b43c905fc37:0x878761c244dd1d94!8m2!3d20.647725!4d-100.3981874!16s%2Fg%2F11wxy0fgmd" target="_blank" rel="noopener">Ver todas las reseñas en Google →</a>
+  </div>
+</section>
+
+<!-- UBICACIÓN + REDES -->
+<section class="location-section" id="contacto">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Dónde estamos</span>
+      <h2>Visítanos en Querétaro</h2>
+      <p>Clases presenciales en el corazón de la ciudad. También impartimos en modalidad virtual.</p>
+    </div>
+    <div class="location-grid">
+      <div class="map-wrap reveal">
+        <iframe title="Ubicación de AresultZ en Google Maps" src="https://www.google.com/maps?q=AresultZ,+Quer%C3%A9taro&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="location-info reveal">
+        <div class="loc-item">
+          <span class="loc-label">Dirección</span>
+          <p>Querétaro, Qro., México</p>
+          <a href="https://www.google.com/maps/place/AresultZ/@20.647725,-100.3981874,17z/data=!4m6!3m5!1s0x85d35b43c905fc37:0x878761c244dd1d94!8m2!3d20.647725!4d-100.3981874!16s%2Fg%2F11wxy0fgmd" target="_blank" rel="noopener" class="loc-link">Cómo llegar →</a>
+        </div>
+        <div class="loc-item">
+          <span class="loc-label">Contacto</span>
+          <p><a href="https://wa.me/524421841945" target="_blank" rel="noopener">WhatsApp +52 442 184 1945</a></p>
+          <p><a href="mailto:contacto@aresultz.com">contacto@aresultz.com</a></p>
+        </div>
+        <div class="loc-item">
+          <span class="loc-label">Síguenos</span>
+          <div class="loc-social">
+            <a href="https://www.tiktok.com/@aresultz1" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+            <a href="https://www.youtube.com/@aresultz" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.5V8.5L15.8 12l-6.2 3.5z"/></svg></a>
+            <a href="https://www.facebook.com/AresultZ" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H7.9V12h2.6V9.8c0-2.6 1.5-4 3.9-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></a>
+            <a href="https://www.instagram.com/aresultz" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 2 .3 2.5.5a5 5 0 0 1 1.8 1.2 5 5 0 0 1 1.2 1.8c.2.5.4 1.3.5 2.5.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 2-.5 2.5a5 5 0 0 1-1.2 1.8 5 5 0 0 1-1.8 1.2c-.5.2-1.3.4-2.5.5-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-2-.3-2.5-.5a5 5 0 0 1-1.8-1.2 5 5 0 0 1-1.2-1.8c-.2-.5-.4-1.3-.5-2.5C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.3-2 .5-2.5a5 5 0 0 1 1.2-1.8A5 5 0 0 1 5.8 1.7c.5-.2 1.3-.4 2.5-.5C9.5 1.1 9.9 1.1 12 1.1z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas antes de inscribirte</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Cuánto cuesta el curso?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Depende del programa: desde $1,500 al mes en excelencia académica y regularizaciones, hasta $5,992 en admisión a universidad presencial. Hay opción virtual más económica en varios programas.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿El curso es presencial o virtual?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Ambas modalidades están disponibles en admisión a universidad y prepa. Tú eliges según tu disponibilidad.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Qué pasa después de escribir por WhatsApp?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Te asesoramos directamente, resolvemos tus dudas y agendamos una sesión informativa antes de que decidas inscribirte.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Para qué universidades preparan?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Preparamos para exámenes de admisión a universidad (UNAM, IPN, UAM) y a preparatoria, además de olimpiadas científicas.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Cuándo empiezan los cursos?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Nuestra temporada de mayor preparación es mayo, junio y julio, antes de los exámenes oficiales. Escríbenos para conocer la próxima fecha de inicio.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>¿Tienen seguimiento durante el curso?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Sí, el seguimiento es directo por WhatsApp durante todo el proceso, no solo al inscribirte.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band reveal">
+  <div class="container">
+    <h2>¿Listo para entender el examen en lugar de temerle?</h2>
+    <p>Agenda tu sesión informativa gratuita y te explicamos el método paso a paso.</p>
+    <button class="btn-primary" data-open-modal>Quiero mi sesión informativa gratis</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/logo-aresultz.png" alt="AresultZ">
+        </div>
+        <p style="margin-top:10px; max-width:280px;">Preparación para exámenes de admisión en Querétaro.</p>
+        <div class="footer-social">
+          <a href="https://www.tiktok.com/@aresultz1" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+          <a href="https://www.youtube.com/@aresultz" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.5V8.5L15.8 12l-6.2 3.5z"/></svg></a>
+          <a href="https://www.facebook.com/AresultZ" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H7.9V12h2.6V9.8c0-2.6 1.5-4 3.9-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></a>
+          <a href="https://www.instagram.com/aresultz" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 2 .3 2.5.5a5 5 0 0 1 1.8 1.2 5 5 0 0 1 1.2 1.8c.2.5.4 1.3.5 2.5.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 2-.5 2.5a5 5 0 0 1-1.2 1.8 5 5 0 0 1-1.8 1.2c-.5.2-1.3.4-2.5.5-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-2-.3-2.5-.5a5 5 0 0 1-1.8-1.2 5 5 0 0 1-1.2-1.8c-.2-.5-.4-1.3-.5-2.5C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.3-2 .5-2.5a5 5 0 0 1 1.2-1.8A5 5 0 0 1 5.8 1.7c.5-.2 1.3-.4 2.5-.5C9.5 1.1 9.9 1.1 12 1.1zm0 1.8c-3.2 0-3.5 0-4.7.1-1 0-1.6.2-2 .4a3.2 3.2 0 0 0-1.2.8 3.2 3.2 0 0 0-.8 1.2c-.2.4-.3 1-.4 2-.1 1.2-.1 1.5-.1 4.7s0 3.5.1 4.7c0 1 .2 1.6.4 2 .2.5.4.8.8 1.2.4.4.7.6 1.2.8.4.2 1 .3 2 .4 1.2.1 1.5.1 4.7.1s3.5 0 4.7-.1c1 0 1.6-.2 2-.4a3.2 3.2 0 0 0 1.2-.8c.4-.4.6-.7.8-1.2.2-.4.3-1 .4-2 .1-1.2.1-1.5.1-4.7s0-3.5-.1-4.7c0-1-.2-1.6-.4-2a3.2 3.2 0 0 0-.8-1.2 3.2 3.2 0 0 0-1.2-.8c-.4-.2-1-.3-2-.4-1.2-.1-1.5-.1-4.7-.1zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+        </div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#propuesta">Propuesta</a></li>
+        <li><a href="#lineas">Cursos</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+        <li><a href="https://wa.me/524421841945" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+      <div>
+        <p>contacto@aresultz.com</p>
+        <p>+52 442 184 1945</p>
+        <p>Querétaro, México</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AresultZ. Todos los derechos reservados.</span>
+      <span>Desarrollado por <a href="https://dinametra.com/" target="_blank" rel="noopener">Dinametra.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a class="wa-float" href="https://wa.me/524421841945?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20los%20cursos%20de%20AresultZ" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.05-1.32C8.5 21.5 10.2 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.6-1.27 1.15-1.75 1.2-.45.05-1 .07-1.6-.1-.37-.1-.85-.27-1.46-.53-2.57-1.1-4.24-3.7-4.37-3.87-.13-.17-1.05-1.4-1.05-2.67 0-1.27.66-1.9.9-2.16.23-.26.5-.32.67-.32h.48c.15 0 .36-.06.56.43.22.5.74 1.76.8 1.9.07.13.1.3.02.47-.08.17-.13.27-.25.42-.13.15-.27.33-.38.45-.13.13-.27.27-.12.53.15.27.66 1.1 1.43 1.78.98.88 1.8 1.15 2.07 1.28.27.13.43.1.6-.07.17-.17.7-.8.88-1.08.18-.27.36-.23.6-.13.25.1 1.55.73 1.82.87.27.13.45.2.5.32.07.15.07.78-.15 1.38z"/></svg>
+</a>
+
+<!-- MODAL FORM -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <h3>Quiero mi sesión informativa</h3>
+    <p>Déjanos tus datos y te contactamos por WhatsApp.</p>
+    <form id="leadForm" action="gracias.html" method="get">
+      <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej. María González" required>
+      </div>
+      <div class="form-group">
+        <label for="whatsapp">WhatsApp</label>
+        <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ej. 442 123 4567" required>
+      </div>
+      <div class="form-group">
+        <label for="curso">¿Qué te interesa?</label>
+        <select id="curso" name="curso" required>
+          <option value="">Selecciona una opción</option>
+          <option value="universidad">Admisión universidad</option>
+          <option value="prepa">Admisión prepa</option>
+          <option value="olimpiadas">Olimpiadas científicas</option>
+          <option value="excelencia">Excelencia académica</option>
+          <option value="regularizacion">Regularizaciones</option>
+        </select>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="legal" name="legal" required>
+        <label for="legal">Acepto términos y condiciones y autorizo que me contacten con información relacionada a mi solicitud.</label>
+      </div>
+      <button type="submit" class="btn-submit">Enviar y agendar</button>
+    </form>
+  </div>
+</div>
+
+<script async src="https://www.tiktok.com/embed.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
