@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cursor.style.left = e.clientX + 'px';
       cursor.style.top = e.clientY + 'px';
     });
-    document.querySelectorAll('a, button, .value-card, .gallery-card, .tab-btn').forEach(el => {
+    document.querySelectorAll('a, button, .value-card, .plan-card, .gallery-card, .tab-btn').forEach(el => {
       el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
       el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
     });
@@ -61,9 +61,11 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.faq-item').forEach(i => {
         i.classList.remove('open');
         i.querySelector('.faq-a').style.maxHeight = null;
+        i.querySelector('.faq-q')?.setAttribute('aria-expanded', 'false');
       });
       if (!isOpen) {
         item.classList.add('open');
+        q.setAttribute('aria-expanded', 'true');
         a.style.maxHeight = a.scrollHeight + 'px';
       }
     });
@@ -89,38 +91,129 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.5 });
   counters.forEach(c => counterIO.observe(c));
 
-  /* ---- Modal lead form ---- */
+  /* ---- Modal lead form adaptativo ---- */
   const modalOverlay = document.getElementById('modalOverlay');
   const modalClose = document.getElementById('modalClose');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalIntro = document.getElementById('modalIntro');
+  const modalSubmit = document.getElementById('modalSubmit');
+  const leadForm = document.getElementById('leadForm');
+  const formTypeInput = document.getElementById('formType');
+  const selectedPlan = document.getElementById('selectedPlan');
+  const leadContext = document.getElementById('leadContext');
+  const generalFields = document.getElementById('generalFields');
+  const admissionFields = document.getElementById('admissionFields');
+  const cursoGeneral = document.getElementById('cursoGeneral');
+  const examenPrioridad = document.getElementById('examenPrioridad');
+  const serviceChoices = document.querySelectorAll('[data-form-choice]');
+
+  function setFormMode(mode, options = {}) {
+    const isAdmission = mode === 'admission';
+    if (formTypeInput) formTypeInput.value = isAdmission ? 'admission' : 'general';
+
+    serviceChoices.forEach(choice => {
+      const active = choice.dataset.formChoice === (isAdmission ? 'admission' : 'general');
+      choice.classList.toggle('active', active);
+      choice.setAttribute('aria-pressed', String(active));
+    });
+
+    if (generalFields) {
+      generalFields.hidden = isAdmission;
+      generalFields.disabled = isAdmission;
+    }
+    if (admissionFields) {
+      admissionFields.hidden = !isAdmission;
+      admissionFields.disabled = !isAdmission;
+    }
+
+    if (isAdmission) {
+      if (modalTitle) modalTitle.textContent = 'Asegura tu lugar hoy mismo';
+      if (modalIntro) modalIntro.textContent = 'Completa tu perfil para recibir un diagnóstico de admisión y una clase muestra sin costo.';
+      if (modalSubmit) modalSubmit.textContent = 'Asegurar mi admisión ahora';
+      if (examenPrioridad && options.examen) examenPrioridad.value = options.examen;
+    } else {
+      if (modalTitle) modalTitle.textContent = 'Asegura tu preparación';
+      if (modalIntro) modalIntro.textContent = 'Cuéntanos qué apoyo necesitas y te contactamos por WhatsApp.';
+      if (modalSubmit) modalSubmit.textContent = 'Asegurar mi preparación';
+      if (cursoGeneral && options.curso) cursoGeneral.value = options.curso;
+    }
+  }
+
+  function openLeadModal(trigger) {
+    if (!modalOverlay) return;
+
+    const curso = trigger?.dataset.curso || '';
+
+    const requestedMode = trigger?.dataset.form || (curso === 'universidad' ? 'admission' : 'general');
+    const examen = trigger?.dataset.examen || (requestedMode === 'admission' ? 'universidad' : '');
+
+    if (selectedPlan) selectedPlan.value = trigger?.dataset.plan || '';
+    if (leadContext) leadContext.value = trigger?.dataset.context || '';
+
+    setFormMode(requestedMode, {
+      curso: curso || 'asesoria',
+      examen
+    });
+
+    modalOverlay.classList.add('open');
+    document.body.classList.add('modal-open');
+    window.setTimeout(() => document.getElementById('nombre')?.focus(), 60);
+  }
+
+  function closeLeadModal() {
+    if (!modalOverlay) return;
+    modalOverlay.classList.remove('open');
+    document.body.classList.remove('modal-open');
+  }
+
   if (modalOverlay) {
     document.querySelectorAll('[data-open-modal]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        // Preselecciona el curso según el botón o la pestaña activa
-        const select = document.getElementById('curso');
-        if (select) {
-          let curso = btn.dataset.curso;
-          if (!curso) {
-            const activeTab = document.querySelector('.tab-btn.active');
-            if (activeTab) curso = ({ t1:'universidad', t2:'prepa', t3:'olimpiadas', t4:'excelencia', t5:'regularizacion' })[activeTab.dataset.tab];
-          }
-          if (curso) select.value = curso;
-        }
-        modalOverlay.classList.add('open');
+      btn.addEventListener('click', () => openLeadModal(btn));
+    });
+
+    serviceChoices.forEach(choice => {
+      choice.addEventListener('click', () => {
+        const nextMode = choice.dataset.formChoice;
+        setFormMode(nextMode, {
+          curso: cursoGeneral?.value || 'asesoria',
+          examen: examenPrioridad?.value || 'universidad'
+        });
       });
     });
-    modalClose.addEventListener('click', () => modalOverlay.classList.remove('open'));
-    modalOverlay.addEventListener('click', (e) => {
-      if (e.target === modalOverlay) modalOverlay.classList.remove('open');
+
+    cursoGeneral?.addEventListener('change', () => {
+      if (cursoGeneral.value === 'universidad') {
+        setFormMode('admission', { examen: 'universidad' });
+      }
+    });
+
+    modalClose?.addEventListener('click', closeLeadModal);
+    modalOverlay.addEventListener('click', (event) => {
+      if (event.target === modalOverlay) closeLeadModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modalOverlay.classList.contains('open')) closeLeadModal();
     });
   }
 
-  const leadForm = document.getElementById('leadForm');
   if (leadForm) {
-    leadForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nombre = encodeURIComponent(document.getElementById('nombre').value);
-      const curso = encodeURIComponent(document.getElementById('curso').value);
-      window.location.href = `gracias.html?nombre=${nombre}&curso=${curso}`;
+    leadForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!leadForm.reportValidity()) return;
+
+      const formData = new FormData(leadForm);
+      const params = new URLSearchParams();
+      formData.forEach((value, key) => {
+        if (typeof value === 'string' && value.trim()) params.append(key, value.trim());
+      });
+
+      const formType = formTypeInput?.value || 'general';
+      const servicio = formType === 'admission'
+        ? (examenPrioridad?.value || 'admission')
+        : (cursoGeneral?.value || 'asesoria');
+
+      params.set('servicio', servicio);
+      window.location.href = `gracias.html?${params.toString()}`;
     });
   }
 

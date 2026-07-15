@@ -46,7 +46,7 @@
       <p id="thanksSub">Agenda aquí mismo tu sesión informativa gratuita en el horario que mejor te convenga. También te contactamos por WhatsApp en menos de 24 horas.</p>
       <div class="thanks-ctas">
         <a href="index.html" class="btn-primary">Volver al inicio</a>
-        <a href="https://wa.me/524421841945?text=Hola%2C%20acabo%20de%20registrarme%20en%20la%20p%C3%A1gina%20de%20AresultZ" target="_blank" rel="noopener" class="btn-ghost">Escribir por WhatsApp</a>
+        <a id="thanksWhatsApp" href="https://wa.me/524421841945?text=Hola%2C%20acabo%20de%20registrarme%20en%20la%20p%C3%A1gina%20de%20AresultZ" target="_blank" rel="noopener" class="btn-ghost">Escribir por WhatsApp</a>
       </div>
     </div>
     <div class="calendly-box">
@@ -62,9 +62,62 @@
 <script src="script.js"></script>
 <script>
   const params = new URLSearchParams(window.location.search);
-  const nombre = params.get('nombre');
-  if (nombre) {
-    document.getElementById('thanksTitle').textContent = `¡Gracias, ${decodeURIComponent(nombre)}!`;
+  const nombre = params.get('nombre') || '';
+  const formType = params.get('formType') || 'general';
+  const curso = params.get('curso') || '';
+  const examen = params.get('examen') || '';
+  const carrera = params.get('carrera') || '';
+  const plan = params.get('plan') || '';
+
+  const courseLabels = {
+    asesoria: 'orientación académica',
+    prepa: 'admisión a preparatoria',
+    olimpiadas: 'olimpiadas científicas',
+    excelencia: 'excelencia académica',
+    regularizacion: 'regularización'
+  };
+  const examLabels = {
+    universidad: 'admisión universitaria',
+    unam: 'UNAM',
+    ipn: 'IPN',
+    uam: 'UAM',
+    uaq: 'UAQ',
+    prepa: 'admisión a preparatoria',
+    otra: 'otra institución'
+  };
+
+  const title = document.getElementById('thanksTitle');
+  const subtitle = document.getElementById('thanksSub');
+  const wa = document.getElementById('thanksWhatsApp');
+  const safeName = nombre.trim();
+
+  if (formType === 'admission') {
+    title.textContent = safeName
+      ? `¡Gracias, ${safeName}! Tu diagnóstico está en marcha`
+      : '¡Listo! Tu diagnóstico está en marcha';
+
+    const detail = [carrera && `la carrera de ${carrera}`, examen && `el examen de ${examLabels[examen] || examen}`]
+      .filter(Boolean)
+      .join(' y ');
+
+    subtitle.textContent = detail
+      ? `Recibimos tu perfil para ${detail}. Agenda tu sesión informativa o escríbenos por WhatsApp para continuar.`
+      : 'Recibimos tu perfil de admisión. Agenda tu sesión informativa o escríbenos por WhatsApp para continuar.';
+  } else {
+    title.textContent = safeName
+      ? `¡Gracias, ${safeName}! Ya recibimos tu solicitud`
+      : '¡Listo! Ya recibimos tu solicitud';
+
+    const service = courseLabels[curso] || 'preparación académica';
+    subtitle.textContent = `Recibimos tu solicitud de ${service}${plan ? ` para ${plan}` : ''}. Agenda tu sesión informativa o escríbenos por WhatsApp para continuar.`;
+  }
+
+  const waMessage = formType === 'admission'
+    ? `Hola, acabo de enviar mi perfil de admisión${carrera ? ` para ${carrera}` : ''}.`
+    : `Hola, acabo de solicitar información de ${courseLabels[curso] || 'preparación académica'}.`;
+
+  if (wa) {
+    wa.href = `https://wa.me/524421841945?text=${encodeURIComponent(waMessage)}`;
   }
 </script>
 </body>
